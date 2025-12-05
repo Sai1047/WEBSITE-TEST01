@@ -1,0 +1,38 @@
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #007bff;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #0056b3;
+}
+
+/* Animations */
+.paused {
+    animation-play-state: paused;
+}
+
+.animate-marquee, .animate-marquee2, .animate-scroll-slow {
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+/* Aspect Ratio fallback */
+.aspect-video {
+    aspect-ratio: 16 / 9;
+}
+.aspect-square {
+    aspect-ratio: 1 / 1;
+}
+
+/* Ensure Icons align properly */
+.lucide {
+    display: inline-block;
+    vertical-align: middle;
+}

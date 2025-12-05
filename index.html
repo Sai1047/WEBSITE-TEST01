@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SJ-IT-LTD | Outsourcing & IT Solutions</title>
+    <meta name="description" content="SJ IT LTD - Outsourcing built to make you better.">
+    <meta name="theme-color" content="#007BFF">
+    <link rel="icon" type="image/png" href="Src/SJ-IT-Logo.png">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Tailwind Config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Manrope', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                50: '#e6f2ff',
+                100: '#cce5ff',
+                200: '#99cbff',
+                300: '#66b2ff',
+                400: '#3398ff',
+                500: '#007bff', // Main Blue
+                600: '#0062cc',
+                700: '#004999',
+                800: '#003166',
+                900: '#001833',
+              }
+            },
+            animation: {
+              'marquee': 'marquee 25s linear infinite',
+              'marquee2': 'marquee2 25s linear infinite',
+              'scroll-slow': 'scroll 40s linear infinite',
+            },
+            keyframes: {
+              marquee: {
+                '0%': { transform: 'translateX(0%)' },
+                '100%': { transform: 'translateX(-100%)' },
+              },
+              marquee2: {
+                '0%': { transform: 'translateX(100%)' },
+                '100%': { transform: 'translateX(0%)' },
+              },
+              scroll: {
+                '0%': { transform: 'translateX(0)' },
+                '100%': { transform: 'translateX(-100%)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased overflow-x-hidden">
+
+    <!-- VIDEO MODAL -->
+    <div id="video-modal" class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-4xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl">
+            <button id="close-video" class="absolute top-4 right-4 z-10 p-2 bg-white/10 hover:bg-white/20 text-white rounded-full backdrop-blur-md transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <iframe id="video-frame" class="w-full h-full" src="https://www.youtube.com/watch?v=2miYtK1WQWc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- NEW MOBILE MENU -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 z-[90] pointer-events-none opacity-0 transition-opacity duration-300">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/20 backdrop-blur-sm"></div>
+        
+        <!-- Menu Content -->
+        <div id="mobile-menu-content" class="absolute top-0 right-0 w-full h-full bg-white/95 backdrop-blur-3xl transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex flex-col pointer-events-auto">
+            <div class="flex items-center justify-between px-6 py-6 border-b border-gray-100">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <img src="SJ-IT-Logo.png" alt="SJ IT LTD" class="h-10 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')">
+                    <span class="hidden font-extrabold text-2xl text-brand-600 tracking-tight">SJ IT LTD</span>
+                </div>
+                <!-- Close Button -->
+                <button id="close-menu-btn" class="p-3 bg-gray-100 rounded-full text-gray-800 hover:bg-brand-50 hover:text-brand-600 transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <nav class="flex-1 flex flex-col items-center justify-center gap-8 p-8 overflow-y-auto">
+                <a href="#" class="mobile-link text-3xl font-bold text-gray-900 hover:text-brand-600 transition-colors">Solutions</a>
+                <a href="#" class="mobile-link text-3xl font-bold text-gray-900 hover:text-brand-600 transition-colors">Industries</a>
+                <a href="#" class="mobile-link text-3xl font-bold text-gray-900 hover:text-brand-600 transition-colors">Pricing</a>
+                <a href="#" class="mobile-link text-3xl font-bold text-gray-900 hover:text-brand-600 transition-colors">Company</a>
+                <a href="#" class="mobile-link text-3xl font-bold text-gray-900 hover:text-brand-600 transition-colors">Resources</a>
+                <button class="w-full max-w-xs bg-brand-600 text-white py-4 rounded-full mt-8 font-bold text-lg shadow-xl shadow-brand-500/20 active:scale-95 transition-transform mobile-link">
+                    Get Started
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- HEADER (Glass Blur Floating Pill) -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-40 py-4 transition-all duration-300">
+        <div class="container mx-auto px-4 lg:px-12">
+            <!-- Glass Container -->
+            <div class="bg-white/70 backdrop-blur-xl border border-white/40 shadow-sm rounded-full px-6 py-3 flex items-center justify-between">
+                
+                <!-- Logo -->
+                <a href="/" class="flex items-center gap-2 group shrink-0 relative z-50">
+                    <img src="Src/SJ-IT-Logo.png" alt="SJ IT LTD" class="h-8 md:h-10 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')">
+                    <span class="hidden font-extrabold text-xl text-brand-600 tracking-tight">SJ IT LTD</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center gap-8 ml-auto mr-8">
+                    <a href="#" class="text-sm font-semibold text-gray-800 hover:text-brand-600 transition-colors">Solutions</a>
+                    <a href="#" class="text-sm font-semibold text-gray-800 hover:text-brand-600 transition-colors">Industries</a>
+                    <a href="#" class="text-sm font-semibold text-gray-800 hover:text-brand-600 transition-colors">Pricing</a>
+                    <a href="#" class="text-sm font-semibold text-gray-800 hover:text-brand-600 transition-colors">Company</a>
+                    <a href="#" class="text-sm font-semibold text-gray-800 hover:text-brand-600 transition-colors">Resources</a>
+                </nav>
+
+                <!-- CTA Button (Desktop) -->
+                <button class="hidden lg:block bg-brand-600 hover:bg-brand-700 text-white font-bold py-2.5 px-6 rounded-full text-sm shadow-lg shadow-brand-500/20 transition-all hover:-translate-y-0.5">
+                    Get Started
+                </button>
+
+                <!-- Mobile Hamburger (Glass Blur Background) -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2.5 bg-gray-100/50 backdrop-blur-md rounded-full text-gray-800 hover:bg-gray-200/50 transition-colors border border-white/20">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="min-h-screen bg-white">
+        
+        <!-- HERO SECTION -->
+        <section class="relative pt-36 pb-20 lg:pt-48 lg:pb-32 bg-white overflow-hidden">
+            <div class="container mx-auto px-6 lg:px-12 flex flex-col lg:flex-row items-center gap-16">
+                <!-- Text Content -->
+                <div class="flex-1 text-center lg:text-left z-10">
+                    <span class="inline-block py-1 px-3 rounded-full bg-brand-50 text-brand-600 font-bold text-xs uppercase tracking-wider mb-6 border border-brand-100">
+                        Outsourcing+
+                    </span>
+                    <h1 class="text-5xl lg:text-7xl font-extrabold text-gray-900 tracking-tight leading-[1.1] mb-8">
+                        Built to make <br class="hidden lg:block" />
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-cyan-400">
+                            you better.
+                        </span>
+                    </h1>
+                    <p class="text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-10">
+                        We’re not traditional outsourcers. SJ IT LTD builds world-class teams—from customer support to AI data solutions—helping you scale faster and smarter.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button class="bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 px-8 rounded-full text-lg shadow-xl shadow-brand-500/20 transition-all hover:-translate-y-1">
+                            Build Your Dream Team
+                        </button>
+                        <button class="bg-white hover:bg-gray-50 text-gray-900 border border-gray-200 font-bold py-4 px-8 rounded-full text-lg transition-all hover:-translate-y-1">
+                            View Our Services
+                        </button>
+                    </div>
+                </div>
+
+
+
+                <!-- Hero Visual -->
+                <div class="flex-1 w-full max-w-lg lg:max-w-full relative">
+                    <div class="relative w-full aspect-square bg-gradient-to-br from-brand-50 to-white rounded-[3rem] overflow-hidden border border-brand-100 p-8 flex items-center justify-center shadow-2xl shadow-brand-100">
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-brand-500 rounded-full blur-[100px] opacity-20"></div>
+                        <div class="relative z-10 grid grid-cols-2 gap-4 w-full h-full">
+                            <div class="bg-brand-600 rounded-3xl w-full h-4/5 self-end opacity-90"></div>
+                            <div class="bg-cyan-400 rounded-3xl w-full h-full opacity-90"></div>
+                            <div class="bg-gray-900 rounded-3xl w-full h-full opacity-90"></div>
+                            <div class="bg-brand-400 rounded-3xl w-full h-3/5 opacity-90"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOGO TICKER -->
+        <div class="w-full py-12 bg-white overflow-hidden border-b border-gray-100">
+            <div class="relative flex overflow-x-hidden group">
+                <div class="animate-marquee whitespace-nowrap flex items-center gap-16 px-8">
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Google</span>
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Meta</span>
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Aurora</span>
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Faire</span>
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Outschool</span>
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Upwork</span>
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Attentive</span>
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Topicals</span>
+                </div>
+                <div class="absolute top-0 animate-marquee2 whitespace-nowrap flex items-center gap-16 px-8">
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Google</span>
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Meta</span>
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Aurora</span>
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Faire</span>
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Outschool</span>
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Upwork</span>
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Attentive</span>
+                    <span class="text-3xl font-bold text-gray-300 uppercase tracking-widest hover:text-brand-300 transition-colors cursor-default select-none">Topicals</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- FEATURE SECTION -->
+        <section class="py-24 bg-brand-50 relative overflow-hidden">
+            <div class="container mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center gap-12">
+                <div class="flex-1 z-10">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">You deserve better.</h2>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        You deserve better outcomes, insights, and conversations. You deserve to work with the best proactive teams that embrace complexity, adapt to ambiguity, and flex to your needs.
+                    </p>
+                    <button class="text-brand-600 font-bold border-b-2 border-brand-600 pb-1 hover:text-brand-800 transition-colors">
+                        Take SJ IT LTD for a spin
+                    </button>
+                </div>
+                <div class="flex-1 relative">
+                    <div class="bg-white p-8 rounded-3xl shadow-xl rotate-3 hover:rotate-0 transition-transform duration-500 border border-brand-100">
+                        <div class="aspect-video bg-gradient-to-tr from-brand-100 to-white rounded-2xl flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                            <span class="text-brand-300 font-bold text-xl relative z-10">Operational Excellence</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION (Fixed Icons) -->
+        <section class="py-24 bg-white">
+            <div class="container mx-auto px-6 lg:px-12">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">+ More Growth, Less Risk</h2>
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                        Focus on growth, we’ll take care of the many small tasks that make the difference between awesome and awful.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Service 1 -->
+                    <div class="group bg-white border-2 border-gray-100 rounded-[2rem] p-8 text-center hover:border-brand-300 hover:shadow-xl hover:shadow-brand-100/50 transition-all duration-300 flex flex-col items-center justify-between">
+                        <div class="flex flex-col items-center">
+                            <div class="mb-6 p-6 rounded-full bg-brand-50 text-brand-600 group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="headset" class="w-10 h-10"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-4">Customer Support</h3>
+                            <p class="text-gray-600 leading-relaxed mb-8 text-sm">Across time zones, languages, cultures, and channels, we’ll leave your customers feeling great about your brand.</p>
+                        </div>
+                        <button class="text-brand-600 font-bold text-sm uppercase tracking-wider py-3 px-6 rounded-full border border-brand-100 hover:bg-brand-600 hover:text-white transition-colors w-full">Learn More</button>
+                    </div>
+                    <!-- Service 2 -->
+                    <div class="group bg-white border-2 border-gray-100 rounded-[2rem] p-8 text-center hover:border-brand-300 hover:shadow-xl hover:shadow-brand-100/50 transition-all duration-300 flex flex-col items-center justify-between">
+                        <div class="flex flex-col items-center">
+                            <div class="mb-6 p-6 rounded-full bg-brand-50 text-brand-600 group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="database" class="w-10 h-10"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-4">Data & Solutions</h3>
+                            <p class="text-gray-600 leading-relaxed mb-8 text-sm">Process and build with better, less biased, more accurate training data. Your end product depends on it.</p>
+                        </div>
+                        <button class="text-brand-600 font-bold text-sm uppercase tracking-wider py-3 px-6 rounded-full border border-brand-100 hover:bg-brand-600 hover:text-white transition-colors w-full">Learn More</button>
+                    </div>
+                    <!-- Service 3 -->
+                    <div class="group bg-white border-2 border-gray-100 rounded-[2rem] p-8 text-center hover:border-brand-300 hover:shadow-xl hover:shadow-brand-100/50 transition-all duration-300 flex flex-col items-center justify-between">
+                        <div class="flex flex-col items-center">
+                            <div class="mb-6 p-6 rounded-full bg-brand-50 text-brand-600 group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="shield-check" class="w-10 h-10"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-4">Trust & Safety</h3>
+                            <p class="text-gray-600 leading-relaxed mb-8 text-sm">Better compliance, higher engagement, and safer spaces. We’ll keep your users playing by your rules.</p>
+                        </div>
+                        <button class="text-brand-600 font-bold text-sm uppercase tracking-wider py-3 px-6 rounded-full border border-brand-100 hover:bg-brand-600 hover:text-white transition-colors w-full">Learn More</button>
+                    </div>
+                    <!-- Service 4 -->
+                    <div class="group bg-white border-2 border-gray-100 rounded-[2rem] p-8 text-center hover:border-brand-300 hover:shadow-xl hover:shadow-brand-100/50 transition-all duration-300 flex flex-col items-center justify-between">
+                        <div class="flex flex-col items-center">
+                            <div class="mb-6 p-6 rounded-full bg-brand-50 text-brand-600 group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="activity" class="w-10 h-10"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-4">Digital Operations</h3>
+                            <p class="text-gray-600 leading-relaxed mb-8 text-sm">Crash costs cut friction, and boost efficiency. Scale your operations faster and more profitably.</p>
+                        </div>
+                        <button class="text-brand-600 font-bold text-sm uppercase tracking-wider py-3 px-6 rounded-full border border-brand-100 hover:bg-brand-600 hover:text-white transition-colors w-full">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALLERY & VIDEO (Fixed Play Button & Functionality) -->
+        <section class="py-24 bg-white overflow-hidden">
+            <div class="container mx-auto px-6 lg:px-12">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl lg:text-6xl font-extrabold text-gray-900 mb-6">See Us In Action</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Experience the culture, the team, and the technology that drives <br>our success and yours.</p>
+                </div>
+
+                <!-- Video Placeholder -->
+                <div id="video-trigger" class="relative w-full aspect-video rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white ring-1 ring-gray-100 mb-12 group cursor-pointer transition-transform hover:scale-[1.02]">
+                    <div class="absolute inset-0 bg-gray-900">
+                        <video class="w-full aspect-video rounded-[3rem] shadow-2xl border-4 border-white ring-1 ring-gray-100 mb-12" src="Src/Office Teamwork Montage.mp4" autoplay muted loop playsinline controls ></video>
+                    </div>
+                    
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-brand-400 rounded-full blur-xl opacity-40 animate-pulse"></div>
+                            <div class="w-24 h-24 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/40 group-hover:scale-110 transition-transform duration-300 relative z-10">
+                                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg pl-1">
+                                    <i data-lucide="play" class="w-8 h-8 text-brand-500 fill-brand-500"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+
+                <!-- Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="relative group overflow-hidden rounded-[2rem] h-80 shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80" alt="Gallery 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+                            <span class="text-white font-bold text-xl">Collaborative Spaces</span>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-[2rem] h-80 shadow-lg lg:translate-y-12">
+                        <img src="Src/DSC03399.JPG" alt="Gallery 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+                            <span class="text-white font-bold text-xl">Global Talent</span>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-[2rem] h-80 shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80" alt="Gallery 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+                            <span class="text-white font-bold text-xl">Modern Tech</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEPS SECTION (Restored Functionality) -->
+        <section class="py-24 bg-gray-50">
+            <div class="container mx-auto px-6 lg:px-12">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Launch in 5 easy steps</h2>
+                    <p class="text-lg text-gray-600">We source, train, and assemble your new team in as little as 2 weeks. Once you go live, we continuously work to ensure you hit KPIs.</p>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-16 items-start">
+                    <!-- Accordion -->
+                    <div id="steps-accordion" class="flex-1 w-full space-y-4">
+                        <!-- Item 1 -->
+                        <div class="step-item bg-white border border-brand-500 shadow-lg ring-1 ring-brand-100 rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer" data-id="1">
+                            <div class="w-full flex items-center justify-between p-6">
+                                <h3 class="font-bold text-lg lg:text-xl pr-4 text-brand-600">1. Deep dive into your goals and team structure.</h3>
+                                <div class="p-2 rounded-full bg-brand-600 text-white flex-shrink-0">
+                                    <i data-lucide="chevron-up" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <div class="step-content max-h-48 opacity-100 overflow-hidden transition-all duration-300 ease-in-out">
+                                <p class="p-6 pt-0 text-gray-600 leading-relaxed">We take the time to understand your unique needs and goals. Our talent becomes an extension of your team, supporting your customer experience initiatives within your strategic direction.</p>
+                            </div>
+                        </div>
+                        <!-- Item 2 -->
+                        <div class="step-item bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer" data-id="2">
+                            <div class="w-full flex items-center justify-between p-6">
+                                <h3 class="font-bold text-lg lg:text-xl pr-4 text-gray-900">2. We design a customized solution for you.</h3>
+                                <div class="p-2 rounded-full bg-gray-100 text-gray-600 flex-shrink-0">
+                                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <div class="step-content max-h-0 opacity-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                <p class="p-6 pt-0 text-gray-600 leading-relaxed">Within 1 week, we'll design a customized solution tailored to your unique needs.</p>
+                            </div>
+                        </div>
+                        <!-- Item 3 -->
+                        <div class="step-item bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer" data-id="3">
+                            <div class="w-full flex items-center justify-between p-6">
+                                <h3 class="font-bold text-lg lg:text-xl pr-4 text-gray-900">3. Review and assemble your dream team.</h3>
+                                <div class="p-2 rounded-full bg-gray-100 text-gray-600 flex-shrink-0">
+                                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <div class="step-content max-h-0 opacity-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                <p class="p-6 pt-0 text-gray-600 leading-relaxed">Let us handle the screening and recruitment so you can build your dream team. We identify candidates who match your precise needs, coordinate interviews, and collect your feedback.</p>
+                            </div>
+                        </div>
+                        <!-- Item 4 -->
+                        <div class="step-item bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer" data-id="4">
+                            <div class="w-full flex items-center justify-between p-6">
+                                <h3 class="font-bold text-lg lg:text-xl pr-4 text-gray-900">4. We'll implement a dedicated training program.</h3>
+                                <div class="p-2 rounded-full bg-gray-100 text-gray-600 flex-shrink-0">
+                                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <div class="step-content max-h-0 opacity-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                <p class="p-6 pt-0 text-gray-600 leading-relaxed">Our training, onboarding and assessments integrate with your processes while optimizing for scale and cultural nuance. We develop programs tailored to complement your approach.</p>
+                            </div>
+                        </div>
+                        <!-- Item 5 -->
+                        <div class="step-item bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer" data-id="5">
+                            <div class="w-full flex items-center justify-between p-6">
+                                <h3 class="font-bold text-lg lg:text-xl pr-4 text-gray-900">5. Go Live & schedule check-ins!</h3>
+                                <div class="p-2 rounded-full bg-gray-100 text-gray-600 flex-shrink-0">
+                                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <div class="step-content max-h-0 opacity-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                <p class="p-6 pt-0 text-gray-600 leading-relaxed">Curtains Up - Your dedicated team is now fully operational. We will set up regular check-ins that work with your schedule, not ours.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Side (Linked to Accordion) -->
+                    <div class="hidden lg:block flex-1 w-full sticky top-32">
+                        <div class="bg-white p-8 rounded-[2.5rem] shadow-2xl border border-gray-100 h-[600px] flex items-center justify-center relative overflow-hidden transition-all duration-500">
+                            <div class="absolute inset-0 bg-brand-50/50"></div>
+                            <div class="relative z-10 w-3/4 h-3/4 bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center justify-center p-8 text-center">
+                                <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center mb-6 transition-transform duration-300 hover:scale-110">
+                                    <span id="step-number" class="text-3xl font-bold">1</span>
+                                </div>
+                                <h4 id="step-title-visual" class="text-2xl font-bold text-gray-900 mb-2">Step 1</h4>
+                                <p class="text-gray-500">Processing your request...</p>
+                                
+                                <div class="w-full h-2 bg-gray-100 rounded-full mt-8 overflow-hidden">
+                                    <div id="step-progress" class="h-full bg-brand-500 transition-all duration-500 ease-out" style="width: 20%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book Meeting Link -->
+                <div class="mt-16 text-center">
+                    <a href="#contact-section" class="inline-block bg-gray-900 hover:bg-black text-white font-bold py-4 px-10 rounded-full text-lg shadow-xl hover:shadow-2xl transition-all">
+                        Book a Meeting
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- REVIEWS SECTION -->
+        <section class="py-24 bg-gray-50 overflow-hidden relative">
+            <div class="container mx-auto px-6 mb-16 text-center relative z-20">
+                <h2 class="text-4xl lg:text-6xl font-extrabold text-gray-900 mb-6 tracking-tight">
+                    Validated by experts, <br />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-cyan-500">
+                        valued by customers
+                    </span>
+                </h2>
+                <div class="flex justify-center items-center gap-2 mb-4">
+                    <div class="flex text-yellow-400 fill-yellow-400">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <span class="text-gray-900 font-bold text-lg ml-2">5.0/5.0</span>
+                </div>
+            </div>
+
+            <!-- Infinite Scroll Container -->
+            <div class="relative w-full">
+                <!-- Gradient Masks -->
+                <div class="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-gray-50 to-transparent z-10 pointer-events-none"></div>
+                <div class="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-gray-50 to-transparent z-10 pointer-events-none"></div>
+
+                <div class="flex overflow-hidden group">
+                    <div id="reviews-track" class="flex gap-8 animate-scroll-slow group-hover:paused pl-8"></div>
+                    <div id="reviews-track-2" class="flex gap-8 animate-scroll-slow group-hover:paused pl-8"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section class="py-24 bg-white text-center">
+            <div class="container mx-auto px-6">
+                <div class="bg-brand-600 rounded-[3rem] p-12 lg:p-24 text-white shadow-2xl shadow-brand-600/30 relative overflow-hidden group">
+                    <div class="relative z-10">
+                        <h2 class="text-3xl lg:text-5xl font-bold mb-8">From expected surges to unexpected demands, we’ve got your back.</h2>
+                        <a href="#contact-section" class="inline-block bg-white text-brand-600 font-bold py-4 px-10 rounded-full text-lg hover:bg-gray-100 transition-colors shadow-lg">
+                            Speak to an expert
+                        </a>
+                    </div>
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2"></div>
+                    <div class="absolute bottom-0 left-0 w-64 h-64 bg-cyan-500 rounded-full blur-3xl opacity-50 translate-y-1/2 -translate-x-1/2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="py-24 bg-brand-50/50" id="contact-section">
+            <div class="container mx-auto px-6 flex flex-col items-center">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-3">Get in Touch</h2>
+                    <p class="text-gray-600">Ready to build your dream team? Send us a message.</p>
+                </div>
+                
+            <!-- Transparent Glass Card -->
+            <div class="w-full max-w-md bg-white/20 backdrop-blur-3xl p-8 rounded-3xl shadow-xl ring-1 ring-white/20 border border-white/20">
+                <form class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2 pl-1">Name</label>
+                        <input type="text" class="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/20 focus:border-brand-500 focus:bg-white/20 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all placeholder-gray-400" placeholder="Name">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2 pl-1">Email</label>
+                        <input type="email" class="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/20 focus:border-brand-500 focus:bg-white/20 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all placeholder-gray-400" placeholder="email@example.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2 pl-1">Message</label>
+                        <textarea rows="3" class="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/20 focus:border-brand-500 focus:bg-white/20 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all placeholder-gray-400 resize-none" placeholder="How can we help you?"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-brand-500/30 transition-all transform hover:-translate-y-1 active:scale-95">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white pt-24 pb-12 rounded-t-[3rem] mt-[-3rem] relative z-20">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="flex flex-col lg:flex-row items-start justify-between gap-16 mb-20">
+                <div class="flex-1">
+                    <h3 class="text-4xl font-bold mb-8 leading-tight">Outsourcing + <br /><span class="text-brand-400">built to make you better.</span></h3>
+                    <a href="#contact-section" class="bg-white text-gray-900 font-bold py-4 px-8 rounded-full hover:bg-brand-50 transition-colors inline-block">Get Started</a>
+                </div>
+                <div class="flex-1 w-full max-w-md">
+                    <p class="mb-6 text-gray-300">Sign up to our newsletter and stay hip.</p>
+                    <form class="relative">
+                        <input type="email" placeholder="Enter Email" class="w-full h-16 pl-6 pr-32 rounded-full bg-gray-800 border border-gray-700 focus:border-brand-500 text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-brand-500 transition-all">
+                        <button type="submit" class="absolute top-2 right-2 h-12 px-6 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-full transition-colors">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16 border-t border-gray-800 pt-16">
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Solutions</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Customer Support</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Digital Operations</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Trust & Safety</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Data & AI</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Company</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Resources</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">FAQs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Headquarters</h4>
+                    <address class="not-italic text-gray-400 leading-relaxed">401 N Michigan Ave Chicago, IL 60611</address>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-gray-800">
+                <div class="flex items-center gap-4 mb-6 md:mb-0">
+                    <img src="SJ-IT-Logo.png" alt="Logo" class="h-8 w-auto brightness-0 invert opacity-50" onerror="this.style.display='none'">
+                    <span class="text-gray-500 text-sm">© 2025 SJ IT LTD | All Rights Reserved</span>
+                </div>
+                <div class="flex gap-4">
+                    
+                    <a href="https://x.com" class="bg-gray-800 p-3 rounded-full hover:bg-brand-600 hover:text-white transition-all text-gray-400"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    <a href="https://www.facebook.com/sjitcenter/" class="bg-gray-800 p-3 rounded-full hover:bg-brand-600 hover:text-white transition-all text-gray-400"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    <a href="https://www.linkedin.com/company/sjitcenter" class="bg-gray-800 p-3 rounded-full hover:bg-brand-600 hover:text-white transition-all text-gray-400"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lucide Icons (Moved to Bottom for Reliable Loading) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- MAIN SCRIPT -->
+    <script src="script.js"></script>
+</body>
+</html>
